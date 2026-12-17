@@ -1,43 +1,40 @@
+![Manche Signal](assets/banner.svg)
+
 # Manche Signal
 
-> Structural change monitoring for interconnected contracts.
+Structural change detection for the proposed Manche Dependency Protocol (MDP), designed for interconnected smart contracts. Robinhood Chain integration is planned; the current implementation works with caller-supplied data.
 
-**Manche Systems** · Understand What Connects.
+## Implemented baseline
 
-## Overview
+- `compareState`
 
-Manche Systems is designing dependency intelligence infrastructure for Robinhood Chain. This repository defines the scope of the Signal component within the proposed Manche Dependency Protocol (MDP).
+## Quick start
 
-## Development status
+Requires Node.js 22+. No external dependencies.
 
-Design specification / initial repository setup. Implementation, integration tests and production deployment are not established by this document. No working package, API endpoint or deployed contract is claimed here.
+```sh
+git clone https://github.com/manchesystems/signal.git
+cd signal
+npm test
+node examples/basic.mjs
+```
 
-## Scope
+```js
+import { compareState } from './src/index.mjs';
+const base={chainId:1,address:'0x'+'a'.repeat(40),blockNumber:1,blockHash:'0x'+'1'.repeat(64),bytecode:'0x60',implementation:null};
+console.log(compareState(base,{...base,blockNumber:2,blockHash:'0x'+'2'.repeat(64),bytecode:'0x61'}));
+```
 
-- Detect proxy implementation and bytecode changes
-- Track ownership, configuration and interface changes where observable
-- Route events to dependency-aware review workflows
+## Structure
 
-## Engineering plan
+- `src/index.mjs`: public functions
+- `test/`: deterministic tests
+- `examples/`: runnable local example
 
-- [ ] Define event and checkpoint schemas.
-- [ ] Implement block-pinned comparison and reorg handling.
-- [ ] Add persistent watchers and optional webhook delivery.
+## Scope and limitations
 
-**Proposed stack:** TypeScript / Rust (proposed).
+Local, experimental baseline. Inputs are supplied by the caller and are not independently verified onchain. No live indexing, production service or audited security is claimed. Next: integrate versioned evidence schemas and validate against real provider capabilities.
 
-## Design principles
+[Architecture](https://github.com/manchesystems/docs) · [Ecosystem](https://github.com/manchesystems) · [Website](https://manchesystems.pro) · [X](https://x.com/MancheSystemsHQ)
 
-- Preserve chain and block provenance; distinguish observations from inference.
-- Report missing data and unsupported capabilities rather than inventing results.
-- Keep interfaces versioned and testable; do not treat analysis as a guarantee of security.
-
-## Ecosystem
-
-[core](https://github.com/manchesystems/core) · [graph](https://github.com/manchesystems/graph) · [signal](https://github.com/manchesystems/signal) · [web](https://github.com/manchesystems/web) · [lab](https://github.com/manchesystems/lab) · [contracts](https://github.com/manchesystems/contracts) · [sdk](https://github.com/manchesystems/sdk) · [cli](https://github.com/manchesystems/cli) · [mcp](https://github.com/manchesystems/mcp) · [indexer](https://github.com/manchesystems/indexer)
-
-## Project
-
-[GitHub](https://github.com/manchesystems) · [X](https://x.com/MancheSystemsHQ)
-
-License terms are defined by applicable repository license files and third-party notices. Brand assets are not automatically licensed for reuse.
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [License](LICENSE)
